@@ -4,6 +4,94 @@
 * **x.X versions** are either updates that add content or major bug fixes
 * **x.x.X versions** are either small content update (language translation, keybind change, ...) or bug fixes
 
+## Unreleased
+
+## v1.10.2
+
+Supports Fabric on Minecraft 1.21.11, 26.1.2, 26.2, and 26.3.
+
+### Fixes
+
+* Prevent skipped or replaced tracks from starting late and playing over the new track.
+* Respect both the game’s pause and Music Control’s pause while tracks are loading. If the next track is already due when music is unmuted, it can start immediately.
+* Restore normal volume when skipping tracks or switching categories during a fade. Honor biome music replacement rules with both fades disabled, and prevent repeated track changes after fading into a new biome’s music.
+* Let Minecraft stop event music such as the credits even when Music Control has selected a specific track for that event.
+
+### Translations
+
+* Add a complete German translation based on BeityBytes’s contribution.
+* Refine Ukrainian wording for keybinds, display settings, and playback status with changes from StarmanMine142.
+
+### Development
+
+* Generate Fabric projects from one version matrix and share compatibility code across targets.
+* Fix the Gradle module references in generated IntelliJ IDEA client and server run configurations.
+* Build and verify one set of release JARs for GitHub Releases and optional Modrinth publishing. Modrinth publishing is disabled by default.
+
+## v1.10.1
+### Versions
+* Add Fabric support for Minecraft 26.3
+* Add a dedicated Dappled Forest music node and biome binding for Minecraft 26.3
+
+### Fixes
+* Migrate the legacy biome-switch boolean to the new always/never behavior without resetting the configuration
+* Use Minecraft's backend-neutral key constants so keybindings work with the SDL3 input system in 26.3
+
+## v1.10.0
+### Versions
+* Add Fabric support for Minecraft 26.1.2 and 26.2 alongside 1.21.11
+* Build every supported Minecraft version from the main branch with separate version-specific source sets
+* Use Minecraft's built-in translations for background music and jukebox songs instead of maintaining duplicate track names
+* Normalize background-music and jukebox-song keys in Minecraft's now-playing toast
+* Add Traditional Chinese (Taiwan) translation
+* Discover playable music from the active sound manager while loading biome events, fallback events, and exclusions from a profile bundled with each Minecraft target
+* Route biome music native-first: active data-pack music remains authoritative, while configured synthetic biome events opt in only when they contain music
+* Preserve explicit empty sound events as intentional silence without treating unconfigured synthetic events as silent
+* Resolve each ordered event context once so silence, override envelopes, biome-transition checks, and `half` parent choices cannot disagree
+* Capture Minecraft's final situational-music result and use the main camera biome for graph activation, improving compatibility with camera and music-selection mods
+* Keep zero-volume environments silent by default while allowing explicit tracks, playlists, and graph assignments to override that default intentionally
+* Generate portable native-parent projections so the saved resource pack retains a close approximation when Music Control is removed
+* Resolve all automatic music through a validated event DAG with independent parent-mix and empty-pool behavior
+* Resolve graph rules for the music event selected by Minecraft even when it has no explicit biome binding
+* Let explicit tracks and non-default playlists override environmental graph silence
+* Separate visible playback history from the bounded no-repeat window so biome changes and resource reloads do not erase history
+* Replace the biome-switch toggle with always, incompatible-only, and never replacement modes
+* Preserve Minecraft's built-in music-frequency choices and remove the imprecise duplicate maximum-delay control
+* Keep sound/event edits transactional until Save, preventing unsaved UI clicks from changing playback
+* Add transactional in-game graph controls for node behavior, parent edges, biome bindings, and discovered dimension bindings
+* Clarify configuration modes and Save-and-Reload behavior, and raise the GUI size defaults for the denser graph editor
+* Replace button stacks with compact searchable list boxes and opaque popup selects, and promote track editing and the event graph to separate top-level tabs
+
+### Development
+* Centralize shared gameplay, GUI, and mixin code in the root source set, leaving only narrow compatibility adapters in each version directory
+* Filter configured biome music through the biomes and sound events available in the running Minecraft version
+* Move nodes, edges, biome/dimension bindings, hidden events, and portable parent mappings into the per-target JSON profile (schema v1)
+* Allow resource packs to patch graph nodes and biome bindings, with atomic validation and a minimal registration API for other mods
+* Add a CI matrix with explicit test and build phases for all three supported Minecraft versions
+* Make `buildAll` collect one runtime JAR per supported version in `build/modrinth` for publication
+* Add tag-driven GitHub Releases containing one runtime JAR for each supported Minecraft version
+* Validate release tags against the project version and use the matching changelog section as release notes
+* Document the event graph, runtime activation order, audio state machine, history model, and nested LibGui packaging
+
+## v1.9.4
+### Fixes
+* Fix volume keybindings drifting toward an incorrect value when master volume is below 100%
+* Keep music controls responsive when another mod cancels or replaces Minecraft's music tick
+* Restore the Mod Menu configuration screen with the client AutoConfig API
+* Enforce a five-second minimum music delay
+* Restore LibGui dependency resolution after the old repository became unavailable
+
+### Development
+* Migrate the 1.21.11 sources from Yarn to Mojang mappings
+* Introduce a versioned Gradle module layout in preparation for supporting multiple Minecraft versions from one branch
+* Add regression tests for music volume adjustments
+
+## v1.9.3
+* Port to Minecraft 1.21.11 and remove obsolete APIs
+* Rework music playback as a state machine for more stable track changes, pausing, and separate fade-in/fade-out behavior
+* Preserve resource-file ordering and add config version migration with an in-game migration screen
+* Update translations
+
 ## v1.9.2
 * Remove "musicDontPause" option as it's now vanilla since 1.21.6
 * Remove "randomDelay" option as frequency is now manageable since 1.21.6

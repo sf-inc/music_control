@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "music_control",
+  "version": "${version}",
+  "name": "Music Control",
+  "description": "Take control of Minecraft music!",
+  "authors": [
+    "Pardys"
+  ],
+  "contact": {
+    "homepage": "https://www.curseforge.com/minecraft/mc-mods/music-control",
+    "issues": "https://github.com/charlyb01/music_control/issues",
+    "sources": "https://github.com/charlyb01/music_control"
+  },
+  "license": "MIT",
+  "icon": "assets/music_control/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.github.charlyb01.music_control.client.MusicControlClient"
+    ],
+    "modmenu": [
+      "com.github.charlyb01.music_control.config.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "music_control.mixins.json"
+  ],
+  "accessWidener": "music_control.accesswidener",
+  "depends": {
+    "fabricloader": ">=${loaderVersion}",
+    "fabric-api": ">=${fabricApiVersion}",
+    "minecraft": "${minecraftRange}",
+    "java": ">=${javaVersion}"
+  },
+  "custom": {
+    "modmenu": {
+      "badges": ["client"],
+      "description": "Take control of Minecraft music! Change music on the fly, loop tracks, skip or go back, adjust volume, manage music categories, and customize music timers and fades.",
+      "links": {
+        "modmenu.discord": "https://discord.gg/eNwkve8k7c"
+      }
+    }
+  }
+}

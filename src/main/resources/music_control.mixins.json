@@ -5,14 +5,17 @@
     "minVersion": "0.5.0-rc.2"
   },
   "package": "com.github.charlyb01.music_control.mixin",
-  "compatibilityLevel": "JAVA_21",
+  "compatibilityLevel": "${mixinJava}",
   "mixins": [
   ],
   "client": [
     "BiomeKeysMixin",
+    "ChannelAccessAccessor",
     "GameOptionsMixin",
     "MinecraftClientMixin",
-    "MusicFrequencyMixin",
+    "MusicChannelHandleMixin",
+    "MusicChannelMixin",
+    "MusicFrequencyAccess",
     "MusicTrackerMixin",
     "SoundListMixin",
     "SoundManagerMixin",
